@@ -8,9 +8,11 @@
 
 > An executive command center that turns **10,000 raw Amazon.in orders** into decision-ready sales, profit, loss, and geography intelligence — built for a business manager, not a developer.
 
-**🔗 Live Dashboard:** [https://amazon-india-sales-dashboard-priyanshu.netlify.app](https://amazon-india-sales-dashboard-priyanshu.netlify.app)
+<p align="center">
+  <img src="docs/demo.gif" alt="Dashboard demo video: 10,000 Amazon.in orders → one executive screen with AI analyst, filters, and revenue-loss alerts" width="100%">
+</p>
 
-**📊 Dashboard Preview:** screenshots live in `docs/screenshots/` <!-- drop in overview / catalog / orders / channels / insights captures after deploy -->
+**🔗 Live Dashboard:** [https://amazon-india-sales-dashboard-priyanshu.netlify.app](https://amazon-india-sales-dashboard-priyanshu.netlify.app)
 
 ---
 
