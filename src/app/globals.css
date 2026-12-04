@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+/* Amazon India brand tokens */
+:root {
+  --amazon-squid-ink: #232f3e;
+  --amazon-obsidian: #131921;
+  --amazon-orange: #ff9900;
+  --amazon-amber: #e47911;
+  --amazon-teal: #007185;
+  --amazon-blue: #0073bb;
+  --amazon-canvas: #f3f3f3;
+  --amazon-card: #ffffff;
+  --amazon-border: #d5d9d9;
+  --amazon-text: #0f1111;
+  --amazon-muted: #565959;
+  --amazon-success: #067d62;
+  --amazon-danger: #b12704;
+}
+
+@theme inline {
+  --color-squid-ink: var(--amazon-squid-ink);
+  --color-obsidian: var(--amazon-obsidian);
+  --color-orange: var(--amazon-orange);
+  --color-amber: var(--amazon-amber);
+  --color-teal: var(--amazon-teal);
+  --color-blue: var(--amazon-blue);
+  --color-canvas: var(--amazon-canvas);
+  --color-card: var(--amazon-card);
+  --color-border-c: var(--amazon-border);
+  --color-ink: var(--amazon-text);
+  --color-muted: var(--amazon-muted);
+  --color-success: var(--amazon-success);
+  --color-danger: var(--amazon-danger);
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-ember: var(--font-lato), "Amazon Ember", ui-sans-serif, sans-serif;
+}
+
+body {
+  background-color: var(--amazon-canvas);
+  color: var(--amazon-text);
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Tabular numerals: keep currency digits aligned */
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.num-mono {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
