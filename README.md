@@ -135,14 +135,4 @@ npm run lint        # ESLint
 npm run build       # production build
 ```
 
-## Deployment (Netlify)
-
-1. Push the repo to GitHub and import it in Netlify (*Add new site → Import an existing project*). `netlify.toml` sets the build command and the `@netlify/plugin-nextjs` plugin, which serves `/api/insights` as a serverless function automatically.
-2. Add `NVIDIA_API_KEY` under **Site configuration → Environment variables**.
-3. Redeploy (*Trigger deploy → Clear cache and deploy site*).
-
-The API key lives only in Netlify's server environment — it is never committed to Git and never reaches the browser.
-
----
-
 *Data: simulated Amazon India sales workbook (10,000 orders, 2024-01 → 2026-08) supplied with the SapphireIQ case study. All KPIs are reconciled to that workbook by automated tests.*
