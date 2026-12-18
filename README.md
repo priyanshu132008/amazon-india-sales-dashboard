@@ -1,6 +1,6 @@
 # Amazon India Sales Dashboard
 
-**Student:** Priyanshu Sawant | **Tool used:** Next.js (Interactive Web BI Dashboard), Python / Pandas, NVIDIA NIM AI Analyst
+**Student:** Priyanshu Sawant | **Tool used:** Next.js (Interactive Web BI Dashboard), Excel (openpyxl, formula-linked companion workbook), Python / Pandas, NVIDIA NIM AI Analyst
 
 **Live interactive dashboard:** [https://amazon-india-sales-dashboard-priyanshu.netlify.app](https://amazon-india-sales-dashboard-priyanshu.netlify.app)
 
@@ -29,8 +29,11 @@ amazon-india-sales-dashboard/                 # repository root = the Next.js da
 │   │   ├── analyticsContext.ts               # grounded context builder for the AI Analyst
 │   │   └── exportAnalystPdf.ts               # executive PDF export
 │   └── types/sales.ts                        # domain types
+├── dashboard/
+│   └── Amazon_India_Dashboard.xlsx           # formula-linked Excel companion (Dashboard / Data / KPI_Formula_Audit)
 ├── scripts/
-│   └── convertData.ts                        # raw .xlsx → typed salesData.json pipeline
+│   ├── convertData.ts                        # raw .xlsx → typed salesData.json pipeline
+│   └── build_excel_dashboard.py              # rebuilds the Excel workbook from salesData.json
 ├── screenshots/
 │   ├── dashboard.png                         # full-page capture of all five dashboard views
 │   └── dashboard.pdf                         # readable five-page PDF export of the same views
@@ -42,7 +45,7 @@ amazon-india-sales-dashboard/                 # repository root = the Next.js da
 └── package.json
 ```
 
-**Dashboard location:** the Next.js dashboard runs from the repository root (`src/app`, `src/components`). There is no separate `dashboard/` subfolder. The checked-in conversion pipeline is `scripts/convertData.ts` (Node.js `xlsx`); it writes `src/data/salesData.json`.
+**Dashboard location:** the Next.js dashboard runs from the repository root (`src/app`, `src/components`). `dashboard/` holds the formula-linked Excel companion workbook. The checked-in conversion pipeline is `scripts/convertData.ts` (Node.js `xlsx`); it writes `src/data/salesData.json`.
 
 ## 1. Project overview
 
@@ -224,6 +227,17 @@ The PNG is one full capture of all five views in order: Overview & Trends, Categ
 - **Export CSV:** downloads `amazon-india-orders-filtered.csv` with exactly the orders in the current slice, including all 13 source columns.
 - **Ask AI Analyst:** opens the grounded copilot. It offers four preset questions, free-text multi-turn follow-up, grounded answers for the active slice plus the full dataset, a retry control, and **PDF Report** export. Each answer also has a **Download PDF** action.
 - **PDF export:** the executive PDF includes the active filter scope, KPI summary, and the AI analysis.
+
+**Excel companion workbook**
+
+[`dashboard/Amazon_India_Dashboard.xlsx`](dashboard/Amazon_India_Dashboard.xlsx) mirrors the live dashboard in Excel. It is 1.1 MB and stays well below the 25 MB limit.
+
+- **Dashboard tab:** six Data Validation dropdowns (Year, Category, Order Status, Payment Mode, Fulfilment, Ship State). Every KPI card, summary table, and native chart recalculates through `SUMIFS`, `COUNTIFS`, and `IFERROR`. The seven charts cover monthly trend, category, top products, order status, payment, fulfilment, and states.
+- **Data tab:** all 10,000 orders in an Excel Table, with `Month_Year`, `Year`, `Realized_Flag`, `Net_Sales`, `Net_Profit`, `Return_Flag`, `Cancel_Flag`, and `Lost_Sales` helper columns.
+- **KPI_Formula_Audit tab:** each KPI's exact Excel formula, calculated value, verified baseline, and `Diff = 0.00`.
+- **Rebuild:** `python3 -m pip install openpyxl` then `python3 scripts/build_excel_dashboard.py`. Install the optional `formulas` package to cache preview values.
+- **Charts:** native Excel Line, Bar, and Doughnut objects. Open the workbook in Excel or LibreOffice to render them; some lightweight previewers show the tables but not the charts.
+- **Recalculation:** the file sets `fullCalcOnLoad`, so Excel recalculates every formula on open. If a lightweight viewer shows blanks, press F9 or save once.
 
 **Local setup**
 
