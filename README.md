@@ -249,13 +249,6 @@ npm run data:convert     # rebuild src/data/salesData.json from the raw .xlsx
 
 ## 9. Limitations
 
-- **No customer-level tracking.** The workbook has no customer ID, cohort, repeat-purchase, or lifetime-value data. The dashboard cannot separate new and returning buyers or measure retention.
-- **Snapshot, not a live feed.** The data ends on **2026-08-30** and is a fixed 10,000-order workbook. It does not update with new orders.
-- **Profit is supplied, not reconstructed.** `Profit_INR` comes from the workbook. The data has no COGS, shipping cost, marketplace fee, return-processing cost, or marketing spend, so the dashboard cannot rebuild profit from first principles.
-- **Gross sales include lost orders.** Total Sales is booked order value. ₹1.56 Cr of it belongs to returned or cancelled orders. Realized revenue is lower. The dashboard shows this gap explicitly, but a reader who looks only at the top-line card can overstate earned revenue.
-- **No return reasons or operational detail.** The data has no return reason, delivery time, seller rating, packaging detail, or inventory level. Findings point to where leakage is, not why each order failed.
-- **State-level geography only.** There are 10 ship-to states and no city, pincode, or regional cluster data. State results cannot be broken into local markets.
-- **No external context.** The workbook has no competitor prices, advertising spend, festival or season flags, inflation adjustment, or macroeconomic variables. The trend is descriptive, not causal, and the dashboard does not forecast.
-- **Synthetic case-study data.** The workbook is a simulated Amazon India sales dataset supplied with the case study. Absolute values illustrate the analysis method; they are not audited company results.
-- **AI Analyst dependency.** The copilot needs a valid NVIDIA API key and network access. If the key is missing or the service is unavailable, the AI drawer reports an error; the rest of the dashboard still works.
-- **Descriptive analytics only.** Return and cancellation rates are simple ratios of observed orders. The dashboard does not test statistical significance or account for seasonality when comparing months.
+- **Fixed synthetic snapshot.** The workbook is a simulated 10,000-order dataset that ends on **2026-08-30**. It does not update, and it has no competitor, marketing, seasonality, or macroeconomic data. Findings are descriptive, not causal or predictive.
+- **No customer-level tracking.** There is no customer ID, cohort, repeat-purchase, or lifetime-value data. New versus returning buyers, retention, and customer-level return behaviour cannot be measured.
+- **Profit is supplied, not reconstructed.** `Profit_INR` comes from the workbook, and the data has no COGS, shipping cost, marketplace fee, return-processing cost, or marketing spend. Margin findings cannot be rebuilt from first principles or stress-tested against cost changes.
